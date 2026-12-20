@@ -1,0 +1,25 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.zorex'
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.zorex"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        externalNativeBuild {
+            cmake {
+                cppFlags "-std=c++17 -fexceptions -frtti -O2"
+                abiFilters 'arm64-v8a'
+            }
+        }
+    }
+    externalNativeBuild { cmake { path "CMakeLists.txt" } }
+    packagingOptions { jniLibs { useLegacyPackaging true } }
+    buildTypes { release { minifyEnabled false } }
+}
+dependencies {
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+}
