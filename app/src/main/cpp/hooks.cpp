@@ -1,17 +1,65 @@
 #include "hooks.h"
 #include "offsets.h"
 #include "ue4_api.h"
-#include <dobby.h>
 #include <android/log.h>
 #include <cstring>
 #include <cmath>
 #include <cstdlib>
+#include <cstdint>
+#include <sys/mman.h>
+#include <unistd.h>
+#include <errno.h>
 
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO,  "ZOREX", __VA_ARGS__)
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, "ZOREX", __VA_ARGS__)
 
 struct Config { bool esp = true, aim = true, silent = true, norecoil = true, skinchanger = true; int fov = 120, smooth = 8, chance = 90; };
 extern Config g_cfg;
+
+static uint8_t* g_trampoline = nullptr;
+static void*    g_target = nullptr;
+static bool     g_hooked = false;
+
+static void write_jump(uint32_t* p, uint64_t addr) {
+    p[0] = 0x58000050; // ldr x16, #8
+    p[1] = 0xD61F0200; // br x16
+    *(uint64_t*)(p + 2) = addr;
+}
+
+static void* make_trampoline(void* target) {
+    void* mem = mmap(nullptr, 0x1000, PROT_READ | PROT_WRITE | PROT_EXEC,
+                     MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+    if (mem == MAP_FAILED) return nullptr;
+
+    uint32_t* t = (uint32_t*)mem;
+    uint32_t* src = (uint32_t*)target;
+
+    memcpy(t, src, 16);                        // первые 4 инструкции оригинала
+    write_jump(t + 4, (uint64_t)target + 16);  // прыжок обратно
+
+    __builtin___clear_cache((char*)mem, (char*)mem + 32);
+    return mem;
+}
+
+static bool arm64_hook(void* target, void* hook, void** orig_out) {
+    if (!target || !hook || g_hooked) return false;
+
+    uintptr_t page = (uintptr_t)target & ~(uintptr_t)0xFFF;
+    if (mprotect((void*)page, 0x2000, PROT_READ | PROT_WRITE | PROT_EXEC) != 0) return false;
+
+    g_trampoline = (uint8_t*)make_trampoline(target);
+    if (!g_trampoline) return false;
+
+    write_jump((uint32_t*)target, (uint64_t)hook);
+    __builtin___clear_cache((char*)target, (char*)target + 16);
+
+    mprotect((void*)page, 0x2000, PROT_READ | PROT_EXEC);
+
+    g_target = target;
+    g_hooked = true;
+    *orig_out = g_trampoline;
+    return true;
+}
 
 using OnStartFireFn = void(*)(void*, char);
 static OnStartFireFn g_orig_onstartfire = nullptr;
@@ -54,10 +102,7 @@ static void hook_OnStartFire(void* self, char mode) {
 
     if (g_orig_onstartfire) g_orig_onstartfire(self, mode);
 
-    if (swapped) {
-        memcpy((void*)(g_local_pc + ue4::Off_PC_TargetViewRotation), &saved, sizeof(FRotator));
-    }
-    if (g_cfg.norecoil && g_local_pc) {
+    if ((swapped || g_cfg.norecoil) && g_local_pc && ue4::Off_PC_TargetViewRotation) {
         memcpy((void*)(g_local_pc + ue4::Off_PC_TargetViewRotation), &saved, sizeof(FRotator));
     }
 }
@@ -65,7 +110,9 @@ static void hook_OnStartFire(void* self, char mode) {
 void hooks_init(uintptr_t base) {
     if (!base) return;
     void* fire = (void*)(base + ue4::OnStartFire_RVA);
-    if (DobbyHook(fire, (void*)hook_OnStartFire, (void**)&g_orig_onstartfire) == 0) {
-        LOGI("OnStartFire hooked");
-    } else LOGE("hook failed");
+    if (arm64_hook(fire, (void*)hook_OnStartFire, (void**)&g_orig_onstartfire)) {
+        LOGI("OnStartFire hooked at %p", fire);
+    } else {
+        LOGE("inline hook failed");
+    }
 }
