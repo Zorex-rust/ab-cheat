@@ -13,7 +13,7 @@ import android.widget.Toast;
 
 public class MainActivity extends Activity {
     private static final String KEY = "zorex_keys";
-    private static final String GAME = "com.tencent.mf.uam";
+    private static final String GAME = "com.tencent.mf.uamo";
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
