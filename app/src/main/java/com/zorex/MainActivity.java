@@ -28,7 +28,7 @@ public class MainActivity extends Activity {
         setContentView(wv);
     }
 
-    private void showToast(String msg) {
+    private void showToast(final String msg) {
         runOnUiThread(() -> Toast.makeText(this, msg, Toast.LENGTH_SHORT).show());
     }
 
@@ -65,7 +65,9 @@ public class MainActivity extends Activity {
                 return;
             }
             ShizukuBridge.requestPerm();
-            startForegroundService(new Intent(MainActivity.this, OverlayService.class));
+            Intent svc = new Intent(MainActivity.this, OverlayService.class);
+            if (Build.VERSION.SDK_INT >= 26) startForegroundService(svc);
+            else startService(svc);
             launchGame();
             finish();
         }
