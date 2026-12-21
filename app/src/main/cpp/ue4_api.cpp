@@ -4,6 +4,7 @@
 #include <android/log.h>
 #include <cstring>
 #include <cstdio>
+#include <cstdlib>
 #include <unistd.h>
 
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO,  "ZOREX", __VA_ARGS__)
@@ -17,14 +18,49 @@ uintptr_t g_local_pawn = 0;
 struct TUObjectArray { uintptr_t Objects; int32_t NumElements; int32_t MaxElements; };
 static TUObjectArray g_objects{};
 
+static bool is_debugger_present() {
+    FILE* f = fopen("/proc/self/status", "r");
+    if (!f) return false;
+    char line[256];
+    bool found = false;
+    while (fgets(line, sizeof(line), f)) {
+        if (strncmp(line, "TracerPid:", 10) == 0) {
+            int pid = atoi(line + 10);
+            found = (pid != 0);
+            break;
+        }
+    }
+    fclose(f);
+    return found;
+}
+
+static bool is_frida_present() {
+    FILE* f = fopen("/proc/self/maps", "r");
+    if (!f) return false;
+    char line[512];
+    bool found = false;
+    while (fgets(line, sizeof(line), f)) {
+        if (strstr(line, "frida") || strstr(line, "gadget") ||
+            strstr(line, "xposed") || strstr(line, "lsposed")) {
+            found = true; break;
+        }
+    }
+    fclose(f);
+    return found;
+}
+
 uintptr_t libue4_base() {
     FILE* f = fopen("/proc/self/maps", "r");
     if (!f) return 0;
     char line[512]; uintptr_t base = 0;
     while (fgets(line, sizeof(line), f)) {
-        if (strstr(line, "libUE4.so") && strstr(line, "r-xp")) { sscanf(line, "%lx-", &base); break; }
+        if (strstr(line, "libUE4.so") && strstr(line, "r-xp")) {
+            sscanf(line, "%lx-", &base);
+            break;
+        }
     }
-    fclose(f); return base;
+    fclose(f);
+    return base;
 }
 
 static bool read_gobjects() {
@@ -85,13 +121,18 @@ static uintptr_t find_local_pc() {
 }
 
 bool ue4_init() {
+    if (is_debugger_present()) { LOGE("debugger detected"); return false; }
+    if (is_frida_present())     { LOGE("frida/xposed detected"); return false; }
+
     uintptr_t base = libue4_base();
     if (!base) return false;
     if (!read_gobjects()) return false;
     hooks_init(base);
     return true;
 }
+
 void ue4_shutdown() {}
+
 void ue4_collect() {
     if (!g_objects.Objects) { read_gobjects(); return; }
     if (!g_local_pc) {
@@ -103,4 +144,5 @@ void ue4_collect() {
     }
     scan_entities();
 }
+
 void ue4_no_recoil(bool on) {}
