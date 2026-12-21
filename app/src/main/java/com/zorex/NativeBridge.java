@@ -1,6 +1,8 @@
 package com.zorex;
+
 public class NativeBridge {
-    static { System.loadLibrary("zorex"); }
+    static { System.loadLibrary("zQ9x"); }
+
     public static native void init();
     public static native void shutdown();
     public static native String getEntitiesJson();
