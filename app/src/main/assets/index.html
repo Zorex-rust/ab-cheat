@@ -3,110 +3,138 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Zorex Cheat Menu</title>
+<title>Z Cheat</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body {
     width: 100%; height: 100%; overflow: hidden;
-    font-family: 'Segoe UI', 'SF Pro Display', Arial, sans-serif;
-    color: #e6e8ef;
-    background: #07090f;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    color: #e8e6f0;
+    background: #07050c;
   }
 
   .bg {
     position: fixed; inset: 0; z-index: 0;
     background:
-      radial-gradient(ellipse at 15% 12%, rgba(255, 70, 70, 0.12), transparent 55%),
-      radial-gradient(ellipse at 85% 88%, rgba(80, 130, 255, 0.10), transparent 55%),
-      linear-gradient(165deg, #070a12 0%, #0d1220 45%, #14101a 100%);
+      radial-gradient(ellipse at 10% 10%, rgba(150, 60, 255, 0.20), transparent 55%),
+      radial-gradient(ellipse at 90% 90%, rgba(110, 30, 255, 0.18), transparent 55%),
+      linear-gradient(160deg, #07050c 0%, #0d0818 50%, #120a22 100%);
   }
   .bg::before {
     content: '';
     position: absolute; inset: 0;
     background-image:
-      radial-gradient(2px 2px at 8% 22%, rgba(255,255,255,0.55), transparent),
-      radial-gradient(2px 2px at 27% 68%, rgba(255,255,255,0.4), transparent),
-      radial-gradient(2px 2px at 63% 28%, rgba(255,255,255,0.5), transparent),
-      radial-gradient(2px 2px at 82% 60%, rgba(255,255,255,0.35), transparent),
-      radial-gradient(2px 2px at 48% 86%, rgba(255,255,255,0.45), transparent),
-      radial-gradient(1.5px 1.5px at 92% 18%, rgba(255,255,255,0.4), transparent);
-    opacity: 0.7;
+      radial-gradient(1.5px 1.5px at 12% 24%, rgba(190,150,255,0.6), transparent),
+      radial-gradient(1.5px 1.5px at 30% 70%, rgba(190,150,255,0.4), transparent),
+      radial-gradient(1.5px 1.5px at 67% 32%, rgba(190,150,255,0.5), transparent),
+      radial-gradient(1.5px 1.5px at 85% 63%, rgba(190,150,255,0.35), transparent),
+      radial-gradient(1.5px 1.5px at 45% 88%, rgba(190,150,255,0.45), transparent);
+    opacity: 0.6;
+  }
+  .bg::after {
+    content: 'Z';
+    position: absolute;
+    right: -4%; bottom: -10%;
+    font-size: 520px; font-weight: 900; font-style: italic;
+    color: rgba(150, 60, 255, 0.06);
+    transform: rotate(-12deg); pointer-events: none;
   }
 
   .top-controls {
-    position: fixed; top: 14px; right: 18px;
+    position: fixed; top: 12px; right: 16px;
     display: flex; gap: 8px; z-index: 200;
   }
   .top-btn {
     width: 38px; height: 38px;
-    background: rgba(16, 20, 30, 0.88);
-    border: 1px solid rgba(255,255,255,0.09);
+    background: rgba(16, 10, 28, 0.9);
+    border: 1px solid rgba(170, 90, 255, 0.25);
     border-radius: 10px;
     display: flex; align-items: center; justify-content: center;
-    cursor: pointer; color: #aab; font-size: 18px;
-    transition: 0.15s; backdrop-filter: blur(8px);
+    cursor: pointer; color: #b9a6e0; font-size: 17px;
+    transition: 0.15s;
+    box-shadow: 0 0 16px rgba(140, 50, 255, 0.15);
   }
-  .top-btn:hover { background: rgba(60, 68, 90, 0.9); color: #fff; }
+  .top-btn:hover { background: rgba(40, 20, 70, 0.95); color: #fff; border-color: rgba(190, 120, 255, 0.6); }
 
   .app {
     position: relative; z-index: 10;
     display: grid;
     grid-template-columns: 230px 1fr;
     gap: 14px;
-    padding: 58px 18px 18px 18px;
+    padding: 16px;
     height: 100%; align-items: start;
   }
 
   .sidebar {
-    background: rgba(12, 15, 22, 0.86);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 14px;
-    padding: 16px 12px;
-    backdrop-filter: blur(14px);
+    background: linear-gradient(180deg, rgba(20, 12, 36, 0.95), rgba(12, 8, 22, 0.95));
+    border: 1px solid rgba(170, 90, 255, 0.22);
+    border-radius: 16px;
+    padding: 18px 12px 14px 12px;
+    backdrop-filter: blur(18px);
     height: fit-content;
-    box-shadow: 0 10px 34px rgba(0,0,0,0.55);
+    box-shadow: 0 0 40px rgba(120, 40, 255, 0.18), 0 14px 40px rgba(0,0,0,0.6);
+    position: relative; overflow: hidden;
   }
+  .sidebar::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(190,120,255,0.8), transparent);
+  }
+
   .logo {
-    text-align: center; padding: 6px 0 14px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.07);
-    margin-bottom: 12px; position: relative;
+    text-align: center;
+    padding: 2px 0 14px 0;
+    border-bottom: 1px solid rgba(170,90,255,0.18);
+    margin-bottom: 12px;
   }
-  .logo .hat {
-    position: absolute; top: -10px; left: 6px;
-    font-size: 26px; transform: rotate(-18deg);
-    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.5));
+  .logo .crown {
+    font-size: 20px; color: #c07aff;
+    filter: drop-shadow(0 0 8px rgba(190, 100, 255, 0.9));
+    line-height: 1;
   }
-  .logo .l1 {
-    font-size: 27px; font-weight: 900; letter-spacing: 2.5px;
-    color: #fff; line-height: 1;
-    text-shadow: 0 2px 0 #a00, 0 5px 14px rgba(255,50,50,0.45);
+  .logo .z {
+    font-size: 46px; font-weight: 900; font-style: italic;
+    letter-spacing: 2px; line-height: 0.9;
+    color: #fff;
+    text-shadow:
+      0 0 12px rgba(190, 100, 255, 0.9),
+      0 0 30px rgba(140, 50, 255, 0.7),
+      0 3px 0 #4a1a8a;
+    margin-top: -4px;
   }
-  .logo .l2 {
-    font-size: 22px; font-weight: 800; letter-spacing: 1.5px;
-    color: #ff3b3b; line-height: 1.1; margin-top: 2px;
-    text-shadow: 0 2px 10px rgba(255,50,50,0.55);
+  .logo .name {
+    font-size: 13px; font-weight: 800; letter-spacing: 3px;
+    color: #c9a6ff; margin-top: 4px;
+    text-shadow: 0 0 10px rgba(170, 80, 255, 0.8);
+  }
+  .logo .tag {
+    font-size: 8px; letter-spacing: 2.5px;
+    color: #6b5a8a; margin-top: 3px;
   }
 
   .nav-item {
     display: flex; align-items: center; gap: 10px;
-    padding: 10px 12px; border-radius: 9px;
-    cursor: pointer; color: #a7adc0;
-    font-size: 14px; transition: 0.15s; margin-bottom: 3px;
+    padding: 10px 12px; border-radius: 10px;
+    cursor: pointer; color: #9d8cc0;
+    font-size: 13px; transition: 0.15s; margin-bottom: 3px;
+    border: 1px solid transparent;
   }
-  .nav-item:hover { background: rgba(255,255,255,0.045); color: #fff; }
+  .nav-item:hover { background: rgba(150, 80, 255, 0.08); color: #fff; }
   .nav-item.active {
-    background: linear-gradient(90deg, #b31616, #7a0d0d);
-    color: #fff; box-shadow: 0 5px 18px rgba(200, 20, 20, 0.45);
+    background: linear-gradient(90deg, rgba(140, 60, 255, 0.35), rgba(90, 30, 180, 0.25));
+    color: #fff;
+    border-color: rgba(190, 120, 255, 0.45);
+    box-shadow: 0 0 18px rgba(140, 60, 255, 0.35), inset 0 0 12px rgba(190, 120, 255, 0.12);
   }
-  .nav-item .ico { width: 18px; text-align: center; font-size: 15px; }
+  .nav-item .ico { width: 16px; text-align: center; font-size: 13px; }
 
-  .greeting {
-    margin-top: 18px; padding: 14px 6px 4px 6px;
-    border-top: 1px solid rgba(255,255,255,0.07);
-    text-align: center; font-style: italic;
-    color: #d9c7a8; font-size: 18px; line-height: 1.15;
-    text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+  .sidebar-footer {
+    margin-top: 14px; padding-top: 12px;
+    border-top: 1px solid rgba(170,90,255,0.18);
+    font-size: 11px; color: #8b7aa8;
   }
+  .sidebar-footer .line { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #b45cff; box-shadow: 0 0 8px #b45cff; }
 
   .content {
     display: grid;
@@ -114,105 +142,94 @@
     gap: 14px; align-items: start;
   }
   .card {
-    background: rgba(12, 15, 22, 0.84);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 14px;
-    padding: 14px 14px 16px 14px;
-    backdrop-filter: blur(14px);
-    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
-    min-height: 150px;
+    background: linear-gradient(180deg, rgba(20, 12, 36, 0.92), rgba(12, 8, 22, 0.92));
+    border: 1px solid rgba(170, 90, 255, 0.22);
+    border-radius: 16px;
+    padding: 14px 16px 16px 16px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 0 30px rgba(120, 40, 255, 0.12), 0 12px 30px rgba(0,0,0,0.55);
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(190,120,255,0.7), transparent);
   }
   .card-head {
-    display: flex; align-items: center; gap: 8px;
+    display: flex; align-items: center; gap: 9px;
     padding-bottom: 10px; margin-bottom: 10px;
-    border-bottom: 1px solid rgba(255,255,255,0.07);
+    border-bottom: 1px solid rgba(170,90,255,0.16);
   }
-  .card-head .cico { color: #e33; font-size: 17px; }
+  .card-head .cico {
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 8px;
+    background: rgba(150, 70, 255, 0.15);
+    border: 1px solid rgba(190, 120, 255, 0.3);
+    color: #c98cff; font-size: 14px;
+    box-shadow: 0 0 12px rgba(140, 60, 255, 0.25);
+  }
   .card-head .ctitle {
-    font-size: 15px; font-weight: 700; color: #ff4a4a;
+    font-size: 15px; font-weight: 700; color: #f0e8ff;
     letter-spacing: 0.3px;
   }
-  .card-head .cdeco { margin-left: auto; font-size: 16px; opacity: 0.9; }
 
   .row {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 5px 0; font-size: 13px; color: #cdd2e0;
+    padding: 6px 0; font-size: 13px; color: #c9bfe0;
   }
   .row label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-  .cb {
-    width: 14px; height: 14px;
-    border: 1.5px solid #4a5166; border-radius: 3px;
-    display: inline-block; transition: 0.15s;
-  }
-  .cb.on { background: #e33; border-color: #e33; box-shadow: 0 0 8px rgba(230,50,50,0.6); }
 
   .switch {
-    position: relative; width: 36px; height: 18px;
-    background: #2a3040; border-radius: 10px;
+    position: relative; width: 38px; height: 20px;
+    background: #2a1f40; border-radius: 10px;
     cursor: pointer; transition: 0.2s; flex-shrink: 0;
+    border: 1px solid rgba(170,90,255,0.2);
   }
   .switch::after {
     content: ''; position: absolute;
     top: 2px; left: 2px; width: 14px; height: 14px;
-    background: #fff; border-radius: 50%;
-    transition: 0.2s; box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    background: #cfc6e6; border-radius: 50%;
+    transition: 0.2s;
   }
-  .switch.on { background: #e33; box-shadow: 0 0 10px rgba(230,50,50,0.55); }
-  .switch.on::after { left: 20px; }
-
-  .selector {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 5px 0; font-size: 13px; color: #cdd2e0;
+  .switch.on {
+    background: linear-gradient(90deg, #8a3cff, #b45cff);
+    box-shadow: 0 0 14px rgba(160, 80, 255, 0.7);
+    border-color: rgba(200, 140, 255, 0.6);
   }
-  .selector .s-label { flex: 1; }
-  .selector .s-ctrl { display: flex; align-items: center; gap: 8px; color: #e6e8ef; }
-  .selector .arrow { color: #e33; cursor: pointer; font-weight: 900; padding: 0 4px; font-size: 14px; }
-  .selector .arrow:hover { color: #ff6666; }
-  .selector .val { min-width: 62px; text-align: center; color: #fff; font-weight: 600; }
+  .switch.on::after { left: 20px; background: #fff; }
 
   .slider-row {
     display: flex; align-items: center; gap: 10px;
-    padding: 6px 0; font-size: 13px;
+    padding: 7px 0; font-size: 13px;
   }
-  .slider-row .sl-label { color: #cdd2e0; min-width: 110px; }
+  .slider-row .sl-label { color: #c9bfe0; min-width: 100px; }
   input[type="range"] {
-    flex: 1; accent-color: #e33; height: 4px;
-    background: #2a3040; border-radius: 2px; outline: none;
+    flex: 1; accent-color: #b45cff; height: 4px;
+    background: #2a1f40; border-radius: 2px; outline: none;
   }
   input[type="range"]::-webkit-slider-thumb {
     appearance: none; width: 14px; height: 14px;
-    background: #e33; border-radius: 50%; cursor: pointer;
-    box-shadow: 0 0 8px rgba(230,50,50,0.6);
+    background: #b45cff; border-radius: 50%; cursor: pointer;
+    box-shadow: 0 0 10px rgba(180, 92, 255, 0.9);
   }
-  .slider-row .sl-val { min-width: 42px; text-align: right; color: #fff; font-weight: 600; }
-
-  .save-btn {
-    margin-top: 12px; width: 100%; padding: 11px 0;
-    background: linear-gradient(180deg, #d41f1f, #9a0f0f);
-    border: none; border-radius: 9px; color: #fff;
-    font-weight: 700; font-size: 13px; letter-spacing: 0.4px;
-    cursor: pointer;
-    box-shadow: 0 5px 18px rgba(200, 20, 20, 0.5);
-    transition: 0.15s;
-  }
-  .save-btn:hover { background: linear-gradient(180deg, #e83030, #b01414); }
-  .save-btn:active { transform: scale(0.98); }
+  .slider-row .sl-val { min-width: 44px; text-align: right; color: #fff; font-weight: 600; }
 
   .minimized .content, .minimized .sidebar { display: none; }
   .minimized .app { grid-template-columns: 1fr; padding: 0; }
   .restore-btn {
     display: none;
-    position: fixed; top: 14px; left: 18px; z-index: 210;
+    position: fixed; top: 12px; left: 16px; z-index: 210;
     align-items: center; gap: 8px;
-    background: rgba(16, 20, 30, 0.9);
-    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(20, 12, 36, 0.95);
+    border: 1px solid rgba(190, 120, 255, 0.5);
     padding: 10px 16px; border-radius: 10px;
     color: #fff; font-weight: 700; cursor: pointer;
-    backdrop-filter: blur(8px);
+    box-shadow: 0 0 18px rgba(140, 60, 255, 0.4);
   }
 
   @media (max-width: 1100px) {
-    .app { grid-template-columns: 190px 1fr; }
+    .app { grid-template-columns: 200px 1fr; }
   }
   @media (max-width: 760px) {
     .app { grid-template-columns: 1fr; }
@@ -230,81 +247,73 @@
   <div class="top-btn" id="btnClose" title="Закрыть">✕</div>
 </div>
 
-<div class="restore-btn" id="btnRestore">≡ Меню</div>
+<div class="restore-btn" id="btnRestore">≡ Z CHEAT</div>
 
 <div class="app" id="app">
 
   <aside class="sidebar">
     <div class="logo">
-      <div class="hat">🎅</div>
-      <div class="l1">ZOREX</div>
-      <div class="l2">MENU</div>
+      <div class="crown">♛</div>
+      <div class="z">Z</div>
+      <div class="name">Z CHEAT</div>
+      <div class="tag">PLAY DIFFERENT</div>
     </div>
 
-    <div class="nav-item active"><span class="ico">🏠</span> Главная</div>
-    <div class="nav-item"><span class="ico">👁</span> ESP</div>
-    <div class="nav-item"><span class="ico">🎯</span> Aim</div>
-    <div class="nav-item"><span class="ico">🛡</span> Silent</div>
-    <div class="nav-item"><span class="ico">🔫</span> Оружие</div>
-    <div class="nav-item"><span class="ico">⚙</span> Настройки</div>
+    <div class="nav-item active"><span class="ico">🎯</span> Aimbot</div>
+    <div class="nav-item"><span class="ico">👁</span> Visuals</div>
+    <div class="nav-item"><span class="ico">⚙</span> Misc</div>
 
-    <div class="greeting">С Новым<br>Годом!</div>
+    <div class="sidebar-footer">
+      <div class="line"><span class="dot"></span> Status: <span style="color:#b45cff">On</span></div>
+      <div class="line">— FPS: <span id="fps">144</span></div>
+    </div>
   </aside>
 
   <main class="content">
-
-    <!-- ESP -->
-    <section class="card">
-      <div class="card-head">
-        <span class="cico">👁</span>
-        <span class="ctitle">ESP / WH</span>
-        <span class="cdeco">🎄</span>
-      </div>
-      <div class="row">
-        <label><span class="cb on" data-cb></span> Включить ESP</label>
-        <div class="switch on" data-sw="esp"></div>
-      </div>
-      <div class="row"><label><span class="cb on" data-cb></span> Показывать игроков</label></div>
-      <div class="row"><label><span class="cb" data-cb></span> Показывать ботов</label></div>
-      <div class="row"><label><span class="cb on" data-cb></span> Показывать дистанцию</label></div>
-      <div class="row"><label><span class="cb" data-cb></span> Линии от центра</label></div>
-      <div class="row">
-        <label>Цвет</label>
-        <div class="color-sq" style="background:#ff2a2a;"></div>
-      </div>
-    </section>
 
     <!-- Aimbot -->
     <section class="card">
       <div class="card-head">
         <span class="cico">🎯</span>
         <span class="ctitle">Aimbot</span>
-        <span class="cdeco">🎅</span>
       </div>
       <div class="row">
-        <label><span class="cb on" data-cb></span> Включить Aimbot</label>
+        <label>Enable Aimbot</label>
         <div class="switch on" data-sw="aim"></div>
       </div>
-      <div class="selector">
-        <span class="s-label">Костя</span>
-        <span class="s-ctrl">
-          <span class="arrow">‹</span>
-          <span class="val" data-val="bone">Голова</span>
-          <span class="arrow">›</span>
-        </span>
-      </div>
-      <div class="selector">
-        <span class="s-label">FOV</span>
-        <span class="s-ctrl">
-          <span class="arrow">‹</span>
-          <span class="val" data-val="fov">120</span>
-          <span class="arrow">›</span>
-        </span>
+      <div class="slider-row">
+        <span class="sl-label">Aim FOV</span>
+        <input type="range" id="rngFov" min="10" max="360" value="180">
+        <span class="sl-val" id="fovVal">180°</span>
       </div>
       <div class="slider-row">
         <span class="sl-label">Smooth</span>
-        <input type="range" id="rngSmooth" min="1" max="20" value="8">
-        <span class="sl-val" id="smoothVal">8</span>
+        <input type="range" id="rngSmooth" min="1" max="20" value="5">
+        <span class="sl-val" id="smoothVal">5.0</span>
+      </div>
+    </section>
+
+    <!-- Visuals -->
+    <section class="card">
+      <div class="card-head">
+        <span class="cico">👁</span>
+        <span class="ctitle">Visuals</span>
+      </div>
+      <div class="row">
+        <label>Enable ESP</label>
+        <div class="switch on" data-sw="esp"></div>
+      </div>
+      <div class="row">
+        <label>Box</label>
+        <div class="switch on" data-sw="box"></div>
+      </div>
+      <div class="row">
+        <label>Snapline</label>
+        <div class="switch" data-sw="line"></div>
+      </div>
+      <div class="row">
+        <label>Distance</label>
+        <div class="switch on" data-sw="dist"></div>
       </div>
     </section>
 
@@ -313,76 +322,28 @@
       <div class="card-head">
         <span class="cico">🛡</span>
         <span class="ctitle">Silent Aim</span>
-        <span class="cdeco">🎁</span>
       </div>
       <div class="row">
-        <label><span class="cb on" data-cb></span> Включить Silent</label>
+        <label>Enable Silent</label>
         <div class="switch on" data-sw="silent"></div>
       </div>
-      <div class="selector">
-        <span class="s-label">Цель</span>
-        <span class="s-ctrl">
-          <span class="arrow">‹</span>
-          <span class="val" data-val="silent_target">Ближний</span>
-          <span class="arrow">›</span>
-        </span>
-      </div>
       <div class="slider-row">
-        <span class="sl-label">Шанс</span>
+        <span class="sl-label">Chance</span>
         <input type="range" id="rngChance" min="10" max="100" value="90">
         <span class="sl-val" id="chanceVal">90%</span>
       </div>
-      <div class="row"><label><span class="cb on" data-cb></span> В FOV</label></div>
     </section>
 
-    <!-- Оружие -->
-    <section class="card">
-      <div class="card-head">
-        <span class="cico">🔫</span>
-        <span class="ctitle">Оружие</span>
-        <span class="cdeco">🎄</span>
-      </div>
-      <div class="row">
-        <label><span class="cb on" data-cb></span> No Recoil</label>
-        <div class="switch on" data-sw="norecoil"></div>
-      </div>
-    </section>
-
-    <!-- Настройки -->
+    <!-- Misc -->
     <section class="card">
       <div class="card-head">
         <span class="cico">⚙</span>
-        <span class="ctitle">Настройки</span>
-        <span class="cdeco">🧦</span>
+        <span class="ctitle">Misc</span>
       </div>
-      <div class="selector">
-        <span class="s-label">Язык</span>
-        <span class="s-ctrl">
-          <span class="arrow">‹</span>
-          <span class="val" data-val="lang">Русский</span>
-          <span class="arrow">›</span>
-        </span>
+      <div class="row">
+        <label>No Recoil</label>
+        <div class="switch on" data-sw="norecoil"></div>
       </div>
-      <div class="selector">
-        <span class="s-label">Тема</span>
-        <span class="s-ctrl">
-          <span class="arrow">‹</span>
-          <span class="val" data-val="theme">Новогодняя</span>
-          <span class="arrow">›</span>
-        </span>
-      </div>
-      <div class="slider-row">
-        <span class="sl-label">Прозрачность</span>
-        <input type="range" id="rngOpacity" min="20" max="100" value="70">
-        <span class="sl-val" id="opVal">70%</span>
-      </div>
-      <div class="selector">
-        <span class="s-label">Клавиша меню</span>
-        <span class="s-ctrl">
-          <span class="val" data-val="key">Insert</span>
-        </span>
-      </div>
-      <button class="save-btn" id="btnSave">Сохранить настройки</button>
     </section>
 
   </main>
@@ -394,63 +355,18 @@
 document.querySelectorAll('.switch').forEach(sw => {
   sw.addEventListener('click', () => { sw.classList.toggle('on'); pushConfig(); });
 });
-document.querySelectorAll('.cb').forEach(cb => {
-  cb.addEventListener('click', () => { cb.classList.toggle('on'); pushConfig(); });
-});
 
-const selData = {
-  bone: ['Голова', 'Шея', 'Грудь'],
-  fov: ['60','90','120','150','180'],
-  silent_target: ['Ближний', 'В FOV', 'По HP'],
-  lang: ['Русский', 'English', '中文'],
-  theme: ['Новогодняя', 'Тёмная', 'Красная']
-};
-
-document.querySelectorAll('.s-ctrl').forEach(ctrl => {
-  const valEl = ctrl.querySelector('.val');
-  const key = valEl.dataset.val;
-  if (!selData[key]) return;
-  ctrl.querySelectorAll('.arrow').forEach(a => {
-    a.addEventListener('click', () => {
-      const list = selData[key];
-      let idx = list.indexOf(valEl.textContent.trim());
-      if (idx < 0) idx = 0;
-      idx = (idx + (a.textContent.includes('›') ? 1 : -1) + list.length) % list.length;
-      valEl.textContent = list[idx];
-      pushConfig();
-    });
-  });
-});
+const rngFov = document.getElementById('rngFov');
+const fovVal = document.getElementById('fovVal');
+rngFov.addEventListener('input', () => { fovVal.textContent = rngFov.value + '°'; pushConfig(); });
 
 const rngSmooth = document.getElementById('rngSmooth');
 const smoothVal = document.getElementById('smoothVal');
-rngSmooth.addEventListener('input', () => { smoothVal.textContent = rngSmooth.value; pushConfig(); });
+rngSmooth.addEventListener('input', () => { smoothVal.textContent = (rngSmooth.value / 1).toFixed(1); pushConfig(); });
 
 const rngChance = document.getElementById('rngChance');
 const chanceVal = document.getElementById('chanceVal');
 rngChance.addEventListener('input', () => { chanceVal.textContent = rngChance.value + '%'; pushConfig(); });
-
-const rngOpacity = document.getElementById('rngOpacity');
-const opVal = document.getElementById('opVal');
-rngOpacity.addEventListener('input', () => {
-  opVal.textContent = rngOpacity.value + '%';
-  document.getElementById('app').style.opacity = (rngOpacity.value / 100);
-  pushConfig();
-});
-
-document.getElementById('btnSave').addEventListener('click', () => {
-  pushConfig();
-  const t = document.createElement('div');
-  t.textContent = 'Настройки сохранены';
-  Object.assign(t.style, {
-    position: 'fixed', bottom: '30px', left: '50%', transform: 'translateX(-50%)',
-    background: 'rgba(230,50,50,0.95)', color: '#fff', padding: '10px 20px',
-    borderRadius: '10px', fontSize: '13px', fontWeight: '600', zIndex: 9999,
-    boxShadow: '0 4px 20px rgba(200,20,20,0.5)'
-  });
-  document.body.appendChild(t);
-  setTimeout(() => t.remove(), 1500);
-});
 
 const app = document.getElementById('app');
 const btnRestore = document.getElementById('btnRestore');
@@ -469,24 +385,32 @@ document.querySelectorAll('.nav-item').forEach(nav => {
   nav.addEventListener('click', () => {
     document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
     nav.classList.add('active');
-    const idx = [...document.querySelectorAll('.nav-item')].indexOf(nav);
-    const cards = document.querySelectorAll('.card');
-    if (cards[idx]) cards[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 });
 
+let last = performance.now(), frames = 0;
+function tick(now) {
+  frames++;
+  if (now - last >= 1000) {
+    document.getElementById('fps').textContent = frames;
+    frames = 0; last = now;
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
 function pushConfig() {
   const cfg = {
-    esp: document.querySelector('[data-sw="esp"]').classList.contains('on'),
     aim: document.querySelector('[data-sw="aim"]').classList.contains('on'),
+    esp: document.querySelector('[data-sw="esp"]').classList.contains('on'),
+    box: document.querySelector('[data-sw="box"]').classList.contains('on'),
+    line: document.querySelector('[data-sw="line"]').classList.contains('on'),
+    dist: document.querySelector('[data-sw="dist"]').classList.contains('on'),
     silent: document.querySelector('[data-sw="silent"]').classList.contains('on'),
     norecoil: document.querySelector('[data-sw="norecoil"]').classList.contains('on'),
-    bone: document.querySelector('[data-val="bone"]').textContent,
-    fov: document.querySelector('[data-val="fov"]').textContent,
+    fov: rngFov.value,
     smooth: rngSmooth.value,
-    chance: rngChance.value,
-    opacity: rngOpacity.value,
-    theme: document.querySelector('[data-val="theme"]').textContent
+    chance: rngChance.value
   };
   if (window.ABCheat && window.ABCheat.setConfig) window.ABCheat.setConfig(JSON.stringify(cfg));
   console.log('config:', cfg);
