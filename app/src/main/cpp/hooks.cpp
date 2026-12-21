@@ -16,6 +16,10 @@
 struct Config { bool esp = true, aim = true, silent = true, norecoil = true, skinchanger = true; int fov = 120, smooth = 8, chance = 90; };
 extern Config g_cfg;
 
+// true — хук OnStartFire ставится (silent/no-recoil работают, но ACE может увидеть изменённый код).
+// false — только ESP, код libUE4.so не меняется (безопаснее).
+static bool g_hook_enabled = true;
+
 static uint8_t* g_trampoline = nullptr;
 static void*    g_target = nullptr;
 static bool     g_hooked = false;
@@ -34,8 +38,8 @@ static void* make_trampoline(void* target) {
     uint32_t* t = (uint32_t*)mem;
     uint32_t* src = (uint32_t*)target;
 
-    memcpy(t, src, 16);                        // первые 4 инструкции оригинала
-    write_jump(t + 4, (uint64_t)target + 16);  // прыжок обратно
+    memcpy(t, src, 16);
+    write_jump(t + 4, (uint64_t)target + 16);
 
     __builtin___clear_cache((char*)mem, (char*)mem + 32);
     return mem;
@@ -109,6 +113,10 @@ static void hook_OnStartFire(void* self, char mode) {
 
 void hooks_init(uintptr_t base) {
     if (!base) return;
+    if (!g_hook_enabled) {
+        LOGI("hooks disabled (integrity mode)");
+        return;
+    }
     void* fire = (void*)(base + ue4::OnStartFire_RVA);
     if (arm64_hook(fire, (void*)hook_OnStartFire, (void**)&g_orig_onstartfire)) {
         LOGI("OnStartFire hooked at %p", fire);
